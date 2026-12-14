@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.pyc
+.env
+.env.*
+.DS_Store
+~$*.xlsx
+/check.xlsx
+/products-check.xlsx
+/ItemFrame-output*.zip

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>ItemFrame ｜ 商品画像チェック</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#334fe6"/><path d="M8 14V8h6m8 0h6v6m0 8v6h-6m-8 0H8v-6" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 18 4 4 7-8" stroke="#90ffda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ItemFrame</strong>
+<span class="push" data-i="lock">ブラウザ内で処理</span>
+<button class="sub" data-pop="help" data-i="help">使い方</button>
+<button data-pop="upload" data-i="add">データを選ぶ</button></nav></header>
+<main>
+<section class="top">
+<div><h1>商品画像チェック <small id="sample">サンプル</small></h1><p id="stat" role="status">サンプルを準備中…</p></div>
+<div class="actions"><button data-pop="settings" data-i="tune">出力設定</button><button class="blue" data-pop="download" data-i="down">まとめて保存</button></div>
+</section>
+<div class="layout">
+<section>
+<div class="bar"><div id="tabs"></div><label data-i="search"><input type="search" placeholder="SKU・商品名で検索" aria-label="SKU・商品名で検索" id="query"></label><div class="switch" id="view"><button data-i="grid" aria-label="グリッド表示" aria-pressed="true"></button><button data-i="list" aria-label="リスト表示" aria-pressed="false"></button></div></div>
+<div id="items"></div>
+</section>
+<aside id="panel" tabindex="-1"></aside>
+</div>
+</main>
+<dialog id="help"><h2>使い方</h2>
+<h3>1　商品台帳と画像を用意</h3><p>CSVの先頭行に「SKU」または「商品コード」が必要です。「商品名」「画像名」は任意です。画像名が空欄なら、拡張子を除くファイル名をSKUと照合します。</p>
+<h3>2　要確認の理由を確認</h3><p>同一画像はファイルの内容が完全に一致するものです。色や構図の類似は判定しません。台帳や元画像を修正したら全ファイルを選び直してください。</p>
+<h3>3　出力して検品</h3><p>元画像を切り取らず、拡大せずに白い正方形に配置します。ZIPには出力可能なJPEGと全件の検品CSVが入ります。画面を閉じると作業内容は消えます。</p>
+<button id="sampleZip" data-i="down">サンプル一式を保存</button></dialog>
+<dialog id="upload"><h2>データを選ぶ</h2><p>画像とCSVはこのブラウザ内で処理します。読み込むと現在の一覧を置き換えます。</p>
+<label>商品台帳 CSV <input id="csv" type="file" accept=".csv"></label>
+<p>UTF-8 または Shift_JIS、500行・1 MBまで。<button id="template" class="link">記入例を保存</button></p>
+<label>商品画像 JPG・PNG <input id="files" type="file" multiple accept=".jpg,.jpeg,.png"></label>
+<p>最大100枚、合計120 MBまで。画像を選ばずに台帳のみの確認もできます。</p>
+<div class="actions"><button id="reset">サンプルに戻す</button><button id="read" class="blue">照合する</button></div></dialog>
+<dialog id="settings"><h2>出力設定</h2>
+<label>元画像の短辺の下限<select id="min"><option value="0">指定なし</option><option>400</option><option>600</option><option selected>800</option><option>1000</option><option>1200</option></select> px</label>
+<label>正方形の一辺<select id="size"><option>800</option><option selected>1000</option><option>1200</option><option>1600</option></select> px</label>
+<label>各辺の最小余白<select id="pad"><option>0</option><option selected>5</option><option>10</option><option>15</option></select> %</label>
+<p>縦横比を維持し、白い背景に中央揃えで配置します。小さい画像は原寸を上限とします。</p>
+<button id="apply" class="blue">適用して再判定</button></dialog>
+<dialog id="download"><h2>まとめて保存</h2><p id="summary"></p><button class="wide blue" data-i="down" id="zip">画像と検品CSVを保存（ZIP）</button><button class="wide" data-i="down" id="report">検品CSVのみ保存</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>/*CORE*/
+/*APP*/</script></body></html>
